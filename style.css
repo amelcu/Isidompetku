@@ -1,0 +1,93 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+  padding: 16px;
+  line-height: 1.5;
+}
+
+.app { max-width: 480px; margin: 0 auto; }
+
+.header { text-align: center; margin-bottom: 20px; }
+.header h1 { font-size: 1.6rem; color: #111827; }
+.subtitle { font-size: 0.85rem; color: #6b7280; }
+
+.total-dompet {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.total-dompet .label { font-size: 0.8rem; opacity: 0.85; }
+.angka-total { font-size: 2rem; font-weight: 700; margin-top: 4px; }
+
+.kategori-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.kategori {
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  color: #fff;
+}
+.kartu-kas { background: #10b981; }
+.kartu-pribadi { background: #3b82f6; }
+.kartu-titipan { background: #f59e0b; }
+.kategori-nama { font-size: 0.75rem; opacity: 0.9; }
+.kategori-angka { font-size: 0.95rem; font-weight: 600; margin-top: 4px; }
+
+.form-catat, .daftar-transaksi {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.form-catat h2, .daftar-transaksi h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #374151;
+}
+
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 0.8rem; color: #6b7280; margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.tombol-grup { display: flex; gap: 8px; margin-top: 8px; }
+.btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-masuk { background: #10b981; color: #fff; }
+.btn-keluar { background: #ef4444; color: #fff; }
+.btn:hover { opacity: 0.9; }
+
+#riwayat { list-style: none; }
+#riwayat li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.85rem;
+}
+#riwayat li.kosong { color: #9ca3af; text-align: center; }
+
+@media (max-width: 360px) {
+  .kategori-grid { grid-template-columns: 1fr; }
+}

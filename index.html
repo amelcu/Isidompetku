@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IsiDompetku</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- JUDUL -->
+    <header class="header">
+      <h1>IsiDompetku</h1>
+      <p class="subtitle">Snapshot dompet: kas, pribadi, titipan</p>
+    </header>
+
+    <!-- BAR TOTAL DOMPET -->
+    <section class="total-dompet">
+      <p class="label">Total Isi Dompet</p>
+      <p class="angka-total" id="total-dompet">Rp 0</p>
+    </section>
+
+    <!-- TIGA KOTAK KATEGORI -->
+    <section class="kategori-grid">
+      <div class="kategori kartu-kas">
+        <p class="kategori-nama">Kas</p>
+        <p class="kategori-angka" id="total-kas">Rp 0</p>
+      </div>
+      <div class="kategori kartu-pribadi">
+        <p class="kategori-nama">Pribadi</p>
+        <p class="kategori-angka" id="total-pribadi">Rp 0</p>
+      </div>
+      <div class="kategori kartu-titipan">
+        <p class="kategori-nama">Titipan</p>
+        <p class="kategori-angka" id="total-titipan">Rp 0</p>
+      </div>
+    </section>
+
+    <!-- FORM CATAT TRANSAKSI -->
+    <section class="form-catat">
+      <h2>Catat Transaksi</h2>
+      <form id="form-transaksi">
+        <div class="field">
+          <label for="jumlah">Jumlah (Rp)</label>
+          <input type="number" id="jumlah" name="jumlah" min="0" placeholder="0" required>
+        </div>
+        <div class="field">
+          <label for="kategori">Kategori</label>
+          <select id="kategori" name="kategori" required>
+            <option value="">-- pilih --</option>
+            <option value="KAS">Kas</option>
+            <option value="PRIBADI">Pribadi</option>
+            <option value="TITIPAN">Titipan</option>
+          </select>
+        </div>
+        <div class="tombol-grup">
+          <button type="submit" name="tipe" value="MASUK" class="btn btn-masuk">+ Masuk</button>
+          <button type="submit" name="tipe" value="KELUAR" class="btn btn-keluar">- Keluar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DAFTAR TRANSAKSI -->
+    <section class="daftar-transaksi">
+      <h2>Riwayat Transaksi</h2>
+      <ul id="riwayat">
+        <li class="kosong">Belum ada transaksi.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
