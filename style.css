@@ -142,3 +142,80 @@ body {
   .kategori-angka { font-size: 0.8rem; }
   .btn { font-size: 0.8rem; padding: 8px; }
 }
+
+.kategori-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.kategori-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.kategori-header h2 { font-size: 1rem; color: #374151; }
+.btn-kecil {
+  background: #6366f1;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* Kotak kategori dinamis — warna bergiliran via inline style */
+.kategori-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.kategori {
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  color: #fff;
+}
+.kategori-nama { font-size: 0.75rem; opacity: 0.9; }
+.kategori-angka { font-size: 0.95rem; font-weight: 600; margin-top: 4px; }
+.kategori-persen { font-size: 0.7rem; opacity: 0.85; margin-top: 2px; }
+.bar { height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.bar-isi { height: 100%; background: #fff; width: 0%; transition: width 0.3s ease; }
+
+/* Modal */
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; padding: 16px;
+}
+.modal-isi {
+  background: #fff; border-radius: 12px;
+  padding: 20px; width: 100%; max-width: 400px;
+  max-height: 80vh; overflow-y: auto;
+}
+.modal-isi h2 { font-size: 1.1rem; margin-bottom: 12px; color: #374151; }
+.kategori-kelola-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0; border-bottom: 1px solid #f3f4f6;
+  font-size: 0.9rem;
+}
+.kategori-kelola-item .aksi { display: flex; gap: 6px; }
+.btn-rename, .btn-hapus {
+  border: none; border-radius: 6px; padding: 4px 8px;
+  font-size: 0.75rem; cursor: pointer;
+}
+.btn-rename { background: #3b82f6; color: #fff; }
+.btn-hapus { background: #ef4444; color: #fff; }
+.tambah-kategori { display: flex; gap: 8px; margin-top: 12px; }
+.tambah-kategori input {
+  flex: 1; padding: 8px; border: 1px solid #d1d5db;
+  border-radius: 8px; font-size: 0.85rem;
+}
+.modal-isi .btn { margin-top: 12px; }
+
+/* Log di riwayat */
+#riwayat li.log-kategori {
+  color: #9ca3af; font-style: italic; font-size: 0.8rem;
+  text-align: center; background: #f9fafb;
+  border-radius: 6px; padding: 6px; margin: 4px 0;
+}

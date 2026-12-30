@@ -20,26 +20,13 @@
       <p class="angka-total" id="total-dompet">Rp 0</p>
     </section>
 
-    <!-- TIGA KOTAK KATEGORI -->
-    <section class="kategori-grid">
-      <div class="kategori kartu-kas">
-        <p class="kategori-nama">Kas</p>
-        <p class="kategori-angka" id="total-kas">Rp 0</p>
-        <p class="kategori-persen" id="persen-kas">0%</p>
-        <div class="bar"><div class="bar-isi" id="bar-kas"></div></div>
+    <!-- KATEGORI (dinamis) -->
+    <section class="kategori-section">
+      <div class="kategori-header">
+        <h2>Kategori</h2>
+        <button type="button" id="btn-kelola-kategori" class="btn-kecil">Kelola Kategori</button>
       </div>
-      <div class="kategori kartu-pribadi">
-        <p class="kategori-nama">Pribadi</p>
-        <p class="kategori-angka" id="total-pribadi">Rp 0</p>
-        <p class="kategori-persen" id="persen-pribadi">0%</p>
-        <div class="bar"><div class="bar-isi" id="bar-pribadi"></div></div>
-      </div>
-      <div class="kategori kartu-titipan">
-        <p class="kategori-nama">Titipan</p>
-        <p class="kategori-angka" id="total-titipan">Rp 0</p>
-        <p class="kategori-persen" id="persen-titipan">0%</p>
-        <div class="bar"><div class="bar-isi" id="bar-titipan"></div></div>
-      </div>
+      <div id="kategori-grid" class="kategori-grid"></div>
     </section>
 
     <!-- FORM CATAT TRANSAKSI -->
@@ -84,6 +71,19 @@
       <input type="file" id="file-import" accept="application/json" style="display:none;">
       <p class="hint">Data tersimpan di browser ini. Export untuk backup, Import untuk pulihkan.</p>
     </section>
+
+    <!-- MODAL KELOLA KATEGORI -->
+    <div id="modal-kategori" class="modal" style="display:none;">
+      <div class="modal-isi">
+        <h2>Kelola Kategori</h2>
+        <div id="daftar-kategori-kelola"></div>
+        <div class="tambah-kategori">
+          <input type="text" id="nama-kategori-baru" placeholder="Nama kategori baru">
+          <button type="button" id="btn-tambah-kategori" class="btn btn-masuk">Tambah</button>
+        </div>
+        <button type="button" id="btn-tutup-modal" class="btn btn-import">Tutup</button>
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
