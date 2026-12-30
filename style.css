@@ -123,3 +123,22 @@ body {
   display: none;
 }
 .pesan-error.tampil { display: block; }
+
+.backup {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.backup h2 { font-size: 1rem; margin-bottom: 12px; color: #374151; }
+.btn-export { background: #6366f1; color: #fff; }
+.btn-import { background: #6b7280; color: #fff; }
+.hint { font-size: 0.75rem; color: #9ca3af; margin-top: 8px; text-align: center; }
+
+/* Responsif tambahan untuk HP kecil */
+@media (max-width: 360px) {
+  .angka-total { font-size: 1.5rem; }
+  .kategori-angka { font-size: 0.8rem; }
+  .btn { font-size: 0.8rem; padding: 8px; }
+}

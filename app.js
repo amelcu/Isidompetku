@@ -123,7 +123,53 @@ function tanganiSubmit(e) {
   render();
 }
 
+// =========================================================
+// Export / Import JSON
+// =========================================================
+function exportJSON() {
+  const daftar = ambilTransaksi();
+  const blob = new Blob([JSON.stringify(daftar, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const tanggal = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `isidompetku-backup-${tanggal}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(file) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!Array.isArray(data)) throw new Error("Format tidak valid");
+      // Validasi ringan tiap item
+      const valid = data.every(t =>
+        t && typeof t.jumlah === "number" &&
+        ["KAS","PRIBADI","TITIPAN"].includes(t.kategori) &&
+        ["MASUK","KELUAR"].includes(t.tipe)
+      );
+      if (!valid) throw new Error("Isi data tidak valid");
+      simpanTransaksi(data);
+      render();
+      alert("Import berhasil: " + data.length + " transaksi.");
+    } catch (err) {
+      alert("Gagal import: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("form-transaksi").addEventListener("submit", tanganiSubmit);
   render();
+  document.getElementById("btn-export").addEventListener("click", exportJSON);
+  document.getElementById("btn-import").addEventListener("click", () => {
+    document.getElementById("file-import").click();
+  });
+  document.getElementById("file-import").addEventListener("change", (e) => {
+    if (e.target.files[0]) importJSON(e.target.files[0]);
+    e.target.value = ""; // reset biar bisa import file yang sama lagi
+  });
 });
